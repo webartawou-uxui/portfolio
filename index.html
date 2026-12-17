@@ -611,13 +611,33 @@ header nav a{flex:none;padding:8px 12px;border:1px solid var(--line);background:
 textarea{font-size:16px}
 }
 @media(max-width:560px){.hero-actions>*{width:100%;text-align:center;padding-block:13px}.tr-photo .tr-lab{font-size:9.6cqw}}
+
+#bgr{display:none}
+@media(max-width:920px){
+html{scroll-padding-top:70px}
+#bgr{display:grid;place-content:center;gap:5px;order:2;width:44px;height:44px;padding:0;background:var(--up);border:1px solid var(--ink);box-shadow:3px 3px 0 var(--brand)}
+#bgr i{display:block;width:20px;height:2px;background:var(--ink);transition:translate .25s,rotate .25s,opacity .2s}
+#bgr[aria-expanded="true"] i:nth-child(1){translate:0 7px;rotate:45deg}#bgr[aria-expanded="true"] i:nth-child(2){opacity:0}#bgr[aria-expanded="true"] i:nth-child(3){translate:0 -7px;rotate:-45deg}
+header nav{display:none;order:3;width:100%;flex-direction:column;gap:0;padding:8px 0 4px;counter-reset:m;max-height:calc(100dvh - 80px);overflow-y:auto}
+header.open nav{display:flex}
+header nav a{counter-increment:m;display:flex;justify-content:space-between;align-items:center;padding:13px 2px;border:0;border-top:1px solid var(--line);background:none;font-size:22px;font-weight:600;letter-spacing:-.02em}
+header nav a::after{content:"0" counter(m);font-size:12px;font-weight:500;padding:3px 7px;background:var(--brand);color:var(--on)}
+.hero .pola{width:220px;margin-top:8px}
+.hero .draft[data-i]{position:absolute;margin:0;width:136px;padding:9px;font-size:12px;box-shadow:4px 4px 0 var(--soft);z-index:5}
+.hero .draft[data-i="0"]{left:8px;right:auto;top:196px;bottom:auto;rotate:-6deg}
+.hero .draft[data-i="1"]{right:8px;left:auto;top:58px;bottom:auto;rotate:5deg}
+.hero .draft p{display:none}.hero .draft.ok p{display:block}
+.hero .draft button{margin-top:7px;padding:4px 9px;font-size:12px}
+.hero .draft small{display:block;line-height:1.35}
+}
+@media(max-width:920px){.hero .draft small .net{display:table;margin-bottom:5px}header.open{translate:none;visibility:visible!important}}
 </style>
 </head>
 <body>
 <header><div class="in">
   <a class="logo" href="#top" aria-label="artawou — на початок"><svg viewBox="0 0 36 36" aria-hidden="true"><rect x="8" y="8" width="25" height="25" fill="var(--brand)"/><rect x="3" y="3" width="25" height="25" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><circle cx="14.2" cy="16.2" r="5.2" fill="none" stroke="var(--ink)" stroke-width="2.2"/><path d="M19.4 10.6v11.2" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="square"/><g fill="var(--bg)" stroke="var(--ink)" stroke-width="1.2"><rect x="1.2" y="1.2" width="3.6" height="3.6"/><rect x="26.2" y="1.2" width="3.6" height="3.6"/><rect x="1.2" y="26.2" width="3.6" height="3.6"/><rect x="26.2" y="26.2" width="3.6" height="3.6"/></g></svg>artawou</a>
   <nav><a href="#product">Проєкти</a><a href="#experience">Досвід</a><a href="#how">Процес</a><a href="#about">Про мене</a><a href="#faq">Питання</a><a href="#contacts">Контакти</a></nav>
-  <div style="display:flex;gap:16px;align-items:center"><button type="button" class="tb tb-nudge" id="tb" aria-label="Змінити тему"><span class="tb-s" aria-hidden="true"></span><span class="tb-t">Змінити тему</span><span class="tb-d" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="tb-tip" aria-hidden="true">Хочете змінити тему?</span></button><a class="btn main" href="#try">Написати</a></div>
+  <div style="display:flex;gap:10px;align-items:center"><button type="button" id="bgr" aria-label="Меню" aria-expanded="false"><i></i><i></i><i></i></button><button type="button" class="tb tb-nudge" id="tb" aria-label="Змінити тему"><span class="tb-s" aria-hidden="true"></span><span class="tb-t">Змінити тему</span><span class="tb-d" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="tb-tip" aria-hidden="true">Хочете змінити тему?</span></button><a class="btn main" href="#try">Написати</a></div>
 </div></header>
 <main id="top">
 <section class="hero">
@@ -787,6 +807,11 @@ const pt=pb.getPointAtLength(pb.getTotalLength()*(window.heroK||0)),m=sv.querySe
 const sch=()=>{if(!q)q=requestAnimationFrame(draw)};
 window.heroDraw=sch;draw();addEventListener('resize',sch);addEventListener('load',sch);addEventListener('scroll',sch,{passive:true});
 document.addEventListener('pointermove',()=>{if(h.querySelector('.held'))sch()});document.addEventListener('pointerup',sch)})();
+
+{const b=document.getElementById('bgr'),h=document.querySelector('header'),set=o=>{h.classList.toggle('open',o);b.setAttribute('aria-expanded',o)};
+b.addEventListener('click',()=>set(!h.classList.contains('open')));
+h.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>set(false)));
+addEventListener('keydown',e=>{if(e.key==='Escape')set(false)})}
 </script>
 </body>
 </html>
