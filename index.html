@@ -654,6 +654,14 @@ header nav a::after{content:"0" counter(m);font-size:12px;font-weight:500;paddin
 .m-stk span:nth-child(3){rotate:2deg}.m-stk span:nth-child(4){rotate:-3deg}
 .hero:has(#all[aria-pressed="true"]) .m-stk span{background:var(--brand);border-color:var(--brand);color:var(--on)}
 }
+@media(max-width:920px){
+.hero>.pola{grid-row:1;width:min(72vw,290px);z-index:0;translate:none!important;pointer-events:none;touch-action:auto;-webkit-mask-image:linear-gradient(#000 62%,transparent 97%);mask-image:linear-gradient(#000 62%,transparent 97%)}
+.hero>.m-stk{grid-row:1;position:relative;display:block;max-width:none;justify-self:stretch;align-self:stretch;margin:0;z-index:4}
+.m-stk span{position:absolute;white-space:nowrap}
+.m-stk span:nth-child(1){left:0;top:24%}.m-stk span:nth-child(3){right:0;top:34%}
+.m-stk span:nth-child(2){left:-4px;top:60%}.m-stk span:nth-child(4){right:-4px;top:66%}
+.hero>.hero-title{position:relative;z-index:3;margin-top:-58px;text-shadow:0 0 12px var(--bg),0 0 6px var(--bg),0 0 3px var(--bg)}
+}
 </style>
 </head>
 <body>
@@ -735,7 +743,7 @@ header nav a::after{content:"0" counter(m);font-size:12px;font-weight:500;paddin
 <script>
 const $=s=>document.querySelectorAll(s),id=s=>document.getElementById(s);let z=5;
 function drag(el){let x=0,y=0,sx,sy,on=false;
- el.onpointerdown=e=>{if(e.target.closest('button,a,textarea')||(innerWidth<=920&&!el.matches('.mini,.draft,.pola')))return;on=true;sx=e.clientX-x;sy=e.clientY-y;el.style.zIndex=++z;el.classList.add('held');el.setPointerCapture(e.pointerId)};
+ el.onpointerdown=e=>{if((innerWidth<=920&&el.matches('.pola'))||e.target.closest('button,a,textarea')||(innerWidth<=920&&!el.matches('.mini,.draft,.pola')))return;on=true;sx=e.clientX-x;sy=e.clientY-y;el.style.zIndex=++z;el.classList.add('held');el.setPointerCapture(e.pointerId)};
  el.onpointermove=e=>{if(!on)return;x=e.clientX-sx;y=e.clientY-sy;el.style.translate=x+'px '+y+'px'};
  el.reset=()=>{x=y=0;el.style.translate=''};el.set=(a,b)=>{x=a;y=b;el.style.translate=a+'px '+b+'px'};
  el.onpointerup=el.onpointercancel=()=>{on=false;el.classList.remove('held')}}
